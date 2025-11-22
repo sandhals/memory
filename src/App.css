@@ -1,0 +1,581 @@
+/* Main App Styles */
+.app-container {
+  font-family: sans-serif;
+  background-color: #fefefe;
+  min-height: 100vh;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.app-container.dark-mode {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+/* Prevent horizontal scroll */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Top Action Buttons */
+.top-actions {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+
+.btn-import,
+.btn-export {
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.btn-import {
+  border: 1px solid #ccc;
+  background-color: transparent;
+  color: #666;
+  display: inline-block;
+}
+
+.btn-import:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: #999;
+}
+
+.btn-export {
+  border: 1px solid #ccc;
+  background-color: transparent;
+  color: #666;
+}
+
+.btn-export:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: #999;
+}
+
+.dark-mode .btn-import {
+  background-color: transparent;
+  border-color: #444;
+  color: #999;
+}
+
+.dark-mode .btn-import:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #666;
+}
+
+.dark-mode .btn-export {
+  background-color: transparent;
+  border-color: #444;
+  color: #999;
+}
+
+.dark-mode .btn-export:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #666;
+}
+
+/* Timeline Container */
+.timeline-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 40px 20px;
+  min-height: 0;
+}
+
+.timeline-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1024px;
+  height: 120px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: #111;
+  transform: translateY(-50%);
+}
+
+.dark-mode .timeline-line {
+  background-color: #666;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justifycontent: center;
+  z-index: 100;
+}
+
+.modal-overlay.high-z {
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  min-width: 420px;
+  max-width: 520px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  position: relative;
+  animation: modalSlideIn 0.2s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dark-mode .modal-content {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+  line-height: 1;
+}
+
+.dark-mode .modal-close-btn {
+  color: #aaa;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #111;
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+.dark-mode .modal-title {
+  color: #f0f0f0;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 28px;
+  color: #666;
+  text-align: center;
+}
+
+.dark-mode .modal-subtitle {
+  color: #999;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.dark-mode .form-label {
+  color: #bbb;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.dark-mode .form-input {
+  background-color: #1a1a1a;
+  border-color: #444;
+  color: #e0e0e0;
+}
+
+.dark-mode .form-input:focus {
+  border-color: #4a9eff;
+  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.15);
+}
+
+.color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.color-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.color-input {
+  width: 150%;
+  height: 150%;
+  border: none;
+  padding: 0;
+  margin: -25%;
+  cursor: pointer;
+  transform: scale(1.5);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox-input {
+  margin-right: 8px;
+}
+
+/* Unified Button Styles */
+button {
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #0056b3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dark-mode .btn-primary {
+  background-color: #4a9eff;
+}
+
+.dark-mode .btn-primary:hover:not(:disabled) {
+  background-color: #2d8fef;
+}
+
+.btn-secondary {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:hover {
+  background-color: #f8f9fa;
+  border-color: #999;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .btn-secondary {
+  background-color: #2a2a2a;
+  border-color: #444;
+  color: #e0e0e0;
+}
+
+.dark-mode .btn-secondary:hover {
+  background-color: #3a3a3a;
+  border-color: #555;
+}
+
+.btn-danger {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #d32f2f;
+  background-color: #fff;
+  color: #d32f2f;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.btn-danger:hover {
+  background-color: #d32f2f;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(211, 47, 47, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-danger:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .btn-danger {
+  background-color: #2a2a2a;
+  border-color: #d32f2f;
+}
+
+.dark-mode .btn-danger:hover {
+  background-color: #d32f2f;
+  border-color: #d32f2f;
+}
+
+/* Small Button Variant */
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* Overlap Warning Styles */
+.overlap-list {
+  margin-bottom: 24px;
+  padding: 12px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.dark-mode .overlap-list {
+  background-color: #1a1a1a;
+}
+
+.overlap-item {
+  margin-bottom: 8px;
+}
+
+.overlap-item:last-child {
+  margin-bottom: 0;
+}
+
+.overlap-chapter-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overlap-chapter-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.overlap-chapter-dates {
+  font-size: 12px;
+  color: #888;
+  margin-left: 24px;
+}
+
+.dark-mode .overlap-chapter-dates {
+  color: #aaa;
+}
+
+.overlap-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.overlap-btn {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  text-align: left;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.overlap-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.overlap-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.overlap-btn-cancel {
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+}
+
+.overlap-btn-cancel:hover {
+  background-color: #f8f9fa;
+  border-color: #999;
+}
+
+.overlap-btn-adjust {
+  border: 1px solid #007bff;
+  background-color: #fff;
+  color: #007bff;
+}
+
+.overlap-btn-adjust:hover {
+  background-color: #e7f3ff;
+  border-color: #0056b3;
+}
+
+.overlap-btn-override {
+  border: 1px solid #d32f2f;
+  background-color: #fff;
+  color: #d32f2f;
+}
+
+.overlap-btn-override:hover {
+  background-color: #d32f2f;
+  color: #fff;
+}
+
+.dark-mode .overlap-btn-cancel {
+  background-color: #2a2a2a;
+  border-color: #444;
+  color: #e0e0e0;
+}
+
+.dark-mode .overlap-btn-cancel:hover {
+  background-color: #3a3a3a;
+  border-color: #555;
+}
+
+.dark-mode .overlap-btn-adjust {
+  background-color: #2a2a2a;
+  border-color: #4a9eff;
+  color: #4a9eff;
+}
+
+.dark-mode .overlap-btn-adjust:hover {
+  background-color: #1a3a5a;
+}
+
+.dark-mode .overlap-btn-override:hover {
+  background-color: #d32f2f;
+  color: #fff;
+}
+
+/* Dark Mode Toggle */
+.dark-mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  z-index: 50;
+  opacity: 0.7;
+}
+
+.dark-mode-toggle:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .dark-mode-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Hidden Input */
+.hidden-input {
+  display: none;
+}
